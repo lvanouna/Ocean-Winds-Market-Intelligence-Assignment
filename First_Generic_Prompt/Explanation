@@ -2,4 +2,6 @@ This folder contains the inputs and outputs of the original market intelligence 
 
 input: task and offshore_wind_named_moderate.xlsx
 
-output: offshore_wind_cleaned.xlsx
+output: offshore_wind_cleaned.xlsx and offshore_wind_market_intelligence.pdf.
+
+This second document is the report it produced.
