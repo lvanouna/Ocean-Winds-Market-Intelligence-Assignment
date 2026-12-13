@@ -1,7 +1,12 @@
-This folder contains the expanded database outputted by the counteragent. I asked the counteragent to expand the original EWW Database with a fabricated sheet called Daily_operations, in which the counteragent was then tasked to 
+This folder contains the expanded database outputted by the counteragent.
+I asked the counteragent to expand the original EWW Database with a fabricated sheet called Daily_operations,
+in which the counteragent was then tasked to :
+
+
 1 fill with errors of different severity
 2 keep a private error log
 3 keep a copy of the database with no errors
 4 provide me with different 3 different levels of damaged databases.
+
 
 Note: I could not retreive the severey damaged dataset nor the original prompt, as i did not save the exchange on copilot studio.
