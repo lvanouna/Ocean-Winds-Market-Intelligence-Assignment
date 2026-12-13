@@ -14,14 +14,31 @@ The overall workflow can be summarised as follows:
 
 ```mermaid
 flowchart TD
-    A["Initial dataset and task"]-->B["Counteragent"]
-    B-->C["Moderately corrupted dataset"]
-    C-->E["Original Market Intelligence Agent"]
-    E-->F["Agent findings: First_Generic_Prompt"]
-    B-->D["Error Log"]
-    D-->G["Error testing"]
-    F-->G
-    G-->H["Python verification and results"]
+    A["Initial dataset and task"] -->|Input| B["Counteragent"]
+
+    B -->|Output| C["Moderately corrupted dataset"]
+    B -->|Output| D["Private error log"]
+
+    C -->|Input| E["Original Market Intelligence Agent"]
+    E -->|Output| F["Agent findings: First_Generic_Prompt"]
+
+    D -->|Input| G["Error testing"]
+    F -->|Input| G
+
+    G -->|Output| H["Python verification and results"]
+
+    %% Agent colours
+    classDef counteragent fill:#DCEBFA,stroke:#2878B5,color:#17466B,stroke-width:2px
+    classDef original fill:#DDF2E1,stroke:#319653,color:#17552C,stroke-width:2px
+
+    %% Supporting material
+    classDef data fill:#F2F2F2,stroke:#888888,color:#333333
+    classDef testing fill:#FFF0D6,stroke:#D69A32,color:#684500
+
+    class B counteragent
+    class E original
+    class A,C,D,F data
+    class G,H testing
 ```
 
 The purpose of the repository is to keep the development process and its results together, making it easier to follow how the agent was built, how it was tested and how its performance was evaluated.
