@@ -1,0 +1,26 @@
+This folder contains the documents and script that were used to compute the error capturing rate of the orginal agent. 
+
+We can break down the process of how it was done as follows: 
+
+first, i used the XLOOKUP function in excel to match which errors the original agent had captured to the ones which had been planted. 
+This can be found in the sheet called original_database_w_prelim_error_comp.xlsx. This yielded unpromising results, due to pleny of errors found
+which a priori seemed to not have been planted, and plenty of misses.
+
+Then, to verify how efficient this had actually been, I created a program which did three things:
+
+      1- it compared the files offshore_wind_named_moderate.xlsx and offshore_wind_named_private_error_log.xlsx to identify exactly which of the 
+          logged errors had actually been planted on the datasheet.
+      2- from the actual planted errors, it compared them to the detected errors from the agents error log.
+      3- then, it checked one by one the NOT FOUND cases, and it pointed out that they were all either duplicates or false positives
+
+This is what confirmed the 100% error capture and recall. 
+
+Paralelly, I had computed a different python programme called error_analysis.py in which asked it to
+
+      1- match the original agent's findings against the counteragent's error log using the IDs.
+      2- display the two explanations side by side.
+      3- flag matches for manual diagnosis review.
+      4- identify planted errors the original agent missed.
+      5- export everything into a new Excel workbook, without modifying your original file.
+
+This is where the sheet called error_analysis_results.xlsx comes from.
