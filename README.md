@@ -13,28 +13,31 @@ The repository is organised into three folders:
 The overall workflow can be summarised as follows:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "primaryColor": "#DCEBFA",
+  "primaryTextColor": "#17466B",
+  "primaryBorderColor": "#2878B5",
+  "lineColor": "#777777",
+  "secondaryColor": "#DDF2E1",
+  "tertiaryColor": "#FFF0D6"
+}}}%%
 flowchart TD
     A["Initial dataset and task"] -->|Input| B["Counteragent"]
-
     B -->|Output| C["Moderately corrupted dataset"]
     B -->|Output| D["Private error log"]
-
     C -->|Input| E["Original Market Intelligence Agent"]
     E -->|Output| F["Agent findings: First_Generic_Prompt"]
-
     D -->|Input| G["Error testing"]
     F -->|Input| G
-
     G -->|Output| H["Python verification and results"]
 
-    style B fill:#DCEBFA,stroke:#2878B5,color:#17466B,stroke-width:3px
-    style E fill:#DDF2E1,stroke:#319653,color:#17552C,stroke-width:3px
-    style A fill:#F2F2F2,stroke:#888888,color:#333333
-    style C fill:#F2F2F2,stroke:#888888,color:#333333
-    style D fill:#F2F2F2,stroke:#888888,color:#333333
-    style F fill:#F2F2F2,stroke:#888888,color:#333333
-    style G fill:#FFF0D6,stroke:#D69A32,color:#684500,stroke-width:2px
-    style H fill:#FFF0D6,stroke:#D69A32,color:#684500,stroke-width:2px
+    classDef counteragent fill:#DCEBFA,stroke:#2878B5,color:#17466B
+    classDef original fill:#DDF2E1,stroke:#319653,color:#17552C
+    classDef testing fill:#FFF0D6,stroke:#D69A32,color:#684500
+
+    class B counteragent
+    class E original
+    class G,H testing
 ```
 
 The purpose of the repository is to keep the development process and its results together, making it easier to follow how the agent was built, how it was tested and how its performance was evaluated.
