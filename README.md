@@ -13,30 +13,31 @@ The repository is organised into three folders:
 The overall workflow can be summarised as follows:
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {
-  "primaryColor": "#DCEBFA",
-  "primaryTextColor": "#17466B",
-  "primaryBorderColor": "#2878B5",
-  "lineColor": "#777777",
-  "secondaryColor": "#DDF2E1",
-  "tertiaryColor": "#FFF0D6"
-}}}%%
 flowchart TD
     A["Initial dataset and task"] -->|Input| B["Counteragent"]
+
     B -->|Output| C["Moderately corrupted dataset"]
     B -->|Output| D["Private error log"]
+
     C -->|Input| E["Original Market Intelligence Agent"]
     E -->|Output| F["Agent findings: First_Generic_Prompt"]
+
     D -->|Input| G["Error testing"]
     F -->|Input| G
+
     G -->|Output| H["Python verification and results"]
 
-    classDef counteragent fill:#DCEBFA,stroke:#2878B5,color:#17466B
-    classDef original fill:#DDF2E1,stroke:#319653,color:#17552C
+    %% Agent colours
+    classDef counteragent fill:#DCEBFA,stroke:#2878B5,color:#17466B,stroke-width:2px
+    classDef original fill:#DDF2E1,stroke:#319653,color:#17552C,stroke-width:2px
+
+    %% Supporting material
+    classDef data fill:#F2F2F2,stroke:#888888,color:#333333
     classDef testing fill:#FFF0D6,stroke:#D69A32,color:#684500
 
     class B counteragent
     class E original
+    class A,C,D,F data
     class G,H testing
 ```
 
