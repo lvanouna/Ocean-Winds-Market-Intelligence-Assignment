@@ -27,18 +27,14 @@ flowchart TD
 
     G -->|Output| H["Python verification and results"]
 
-    %% Agent colours
-    classDef counteragent fill:#DCEBFA,stroke:#2878B5,color:#17466B,stroke-width:2px
-    classDef original fill:#DDF2E1,stroke:#319653,color:#17552C,stroke-width:2px
-
-    %% Supporting material
-    classDef data fill:#F2F2F2,stroke:#888888,color:#333333
-    classDef testing fill:#FFF0D6,stroke:#D69A32,color:#684500
-
-    class B counteragent
-    class E original
-    class A,C,D,F data
-    class G,H testing
+    style B fill:#DCEBFA,stroke:#2878B5,color:#17466B,stroke-width:3px
+    style E fill:#DDF2E1,stroke:#319653,color:#17552C,stroke-width:3px
+    style A fill:#F2F2F2,stroke:#888888,color:#333333
+    style C fill:#F2F2F2,stroke:#888888,color:#333333
+    style D fill:#F2F2F2,stroke:#888888,color:#333333
+    style F fill:#F2F2F2,stroke:#888888,color:#333333
+    style G fill:#FFF0D6,stroke:#D69A32,color:#684500,stroke-width:2px
+    style H fill:#FFF0D6,stroke:#D69A32,color:#684500,stroke-width:2px
 ```
 
 The purpose of the repository is to keep the development process and its results together, making it easier to follow how the agent was built, how it was tested and how its performance was evaluated.
